@@ -10,7 +10,7 @@
     />
     <link rel="canonical" href="https://www.assemblydsp.com/" />
     <link rel="icon" href="/images/assembly-dsp-mark.png" type="image/png" />
-    <meta name="theme-color" content="#f3f4f2" />
+    <meta name="theme-color" content="#282625" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Assembly DSP" />
     <meta property="og:title" content="CHUNK VST3 — Multiband Channel Strip | Assembly DSP" />
@@ -52,190 +52,90 @@
         ]
       }
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body class="home">
     <header class="site-header">
-      <a class="logo" href="#top" aria-label="Assembly DSP">
-        <img src="/images/assembly-dsp-mark.png" alt="" width="479" height="265" />
-        <span>Assembly DSP</span>
+      <a class="logo" href="#top">
+        <span data-content="header.logo">Assembly DSP</span>
       </a>
       <nav class="nav" aria-label="Primary">
         <a href="#chunk" data-content="header.navChunk">CHUNK</a>
-        <a href="#layers" data-content="header.navLayers">Layers</a>
-        <a href="#download" data-content="header.navDownload">Download</a>
         <a href="/support.html" data-content="header.navSupport">Support</a>
+        <a class="js-download-chunk" id="download" href="#download" data-content="header.download">Download</a>
       </nav>
-      <a class="header-cta js-download-chunk" href="#download" data-content="header.download">Download</a>
     </header>
 
     <main id="top">
-      <section class="console-hero" id="chunk" aria-labelledby="brand">
+      <section class="intro" id="chunk">
+        <h1 data-content="hero.productName">CHUNK</h1>
+        <p data-content="hero.lede">
+          A comprehensive, yet lightweight channel strip, with total dynamic and EQ control.
+        </p>
+        <p data-content="pricing.headline">CHUNK is free.</p>
+        <p data-content="pricing.note">Windows VST3. No license key.</p>
+      </section>
+
+      <section aria-label="Plugin">
+        <h2 data-content="layers.eqName">EQ</h2>
+        <p data-content="layers.eqHeadline">Eight bands.</p>
+        <p data-content="layers.eqBody">
+          Each band can be any filter type, HP/LP, shelf, bell or variable width plateau. Each one is dynamic with +/- 24db dynamic range, compression or expansion. Solo a band to hear only the frequencies it is processing.
+        </p>
         <img
-          class="console-hero-photo"
-          src="/images/console-hero.jpg"
-          alt=""
-          width="1376"
-          height="768"
+          class="plugin-shot"
+          src="/images/chunk-eq.png"
+          data-content-alt="layers.eqAlt"
+          alt="CHUNK EQ window — multiband equalizer with spectrum graph and band controls"
+          width="1022"
+          height="701"
         />
-        <div class="console-hero-copy">
-          <p class="brand" id="brand" data-content="hero.brand">Assembly DSP</p>
-          <h1 class="chunk-mark" aria-label="CHUNK">
-            <span class="c-teal">C</span><span class="c-eq">H</span><span class="c-comp">U</span><span class="c-rs">N</span><span class="c-teal">K</span>
-          </h1>
-          <p class="board-title" data-content="product.headline">A channel strip.</p>
-          <p class="lede" data-content="hero.lede">
-            EQ, compressor, and resonance suppressor. One graph.
-          </p>
-          <p class="section-lede" data-content="product.lede" hidden></p>
-          <div class="cta-row">
-            <a class="btn btn-primary js-download-chunk" href="#download" data-content="hero.ctaDownload">Download CHUNK</a>
-            <a class="btn btn-ghost" href="#layers" data-content="hero.ctaLearn">See what it does</a>
-          </div>
-        </div>
-        <figure class="console-hero-shot">
-          <img
-            src="/images/chunk-eq.png"
-            data-content-alt="layers.eqAlt"
-            alt="CHUNK EQ window — multiband equalizer with spectrum graph and band controls"
-            width="1022"
-            height="701"
-          />
-          <figcaption class="layer-meta">
-            <span class="layer-name tag-eq" data-content="layers.eqName">EQ</span>
-            <h2 data-content="layers.eqHeadline">Eight bands.</h2>
-            <p data-content="layers.eqBody">Drag a node, shape it, solo it.</p>
-          </figcaption>
-        </figure>
+
+        <h2 data-content="layers.compName">COMP</h2>
+        <p data-content="layers.compHeadline">Six bands.</p>
+        <p data-content="layers.compBody">
+          Six frequency regions can be created. Each one has Threshold, Ratio, Attack, Release, Knee and Range, along with Gate with Threshold, Release, and Ratio. Sidechain one band to another simply by dragging a connector from one band to another.
+        </p>
+        <img
+          class="plugin-shot"
+          src="/images/chunk-comp.png"
+          data-content-alt="layers.compAlt"
+          alt="CHUNK COMP window — multiband compressor with transfer curve and dynamics controls"
+          width="1017"
+          height="698"
+        />
+
+        <h2 data-content="layers.rsName">RS</h2>
+        <p data-content="layers.rsHeadline">Resonance.</p>
+        <p data-content="layers.rsBody">
+          Four regions can be created. Each one is made of dozens of narrow band compressors. Great for taming lingering resonances and de-essing.
+        </p>
+        <img
+          class="plugin-shot"
+          src="/images/chunk-rs.png"
+          data-content-alt="layers.rsAlt"
+          alt="CHUNK RS window — resonance suppressor with spectral gain reduction"
+          width="1022"
+          height="697"
+        />
       </section>
 
-      <section class="board" aria-label="Signal chain">
-        <div class="signal-chain" aria-label="Signal chain">
-          <span data-content="product.chainIn">In</span>
-          <span class="chain-sep" aria-hidden="true">→</span>
-          <span data-content="product.chainHarmonics">Harmonics</span>
-          <span class="chain-sep" aria-hidden="true">→</span>
-          <span class="tag-eq" data-content="product.chainEq">EQ</span>
-          <span class="chain-sep" aria-hidden="true">→</span>
-          <span class="tag-comp" data-content="product.chainComp">COMP</span>
-          <span class="chain-sep" aria-hidden="true">→</span>
-          <span class="tag-rs" data-content="product.chainRs">RS</span>
-          <span class="chain-sep" aria-hidden="true">→</span>
-          <span data-content="product.chainWidth">Width</span>
-          <span class="chain-sep" aria-hidden="true">→</span>
-          <span data-content="product.chainOut">Out</span>
-        </div>
-      </section>
-
-      <section class="section layers" id="layers">
-        <div class="section-inner">
-          <p class="eyebrow" data-content="layers.eyebrow">Layers</p>
-          <h2 data-content="layers.headline">EQ, COMP, and RS.</h2>
-
-          <article class="layer layer-comp">
-            <div class="layer-meta">
-              <span class="layer-name tag-comp" data-content="layers.compName">COMP</span>
-              <h3 data-content="layers.compHeadline">Six bands.</h3>
-              <p data-content="layers.compBody">Gate and sidechain on each. External, or another band.</p>
-            </div>
-            <figure class="product-shot product-comp">
-              <img
-                src="/images/chunk-comp.png"
-                data-content-alt="layers.compAlt"
-                alt="CHUNK COMP window — multiband compressor with transfer curve and dynamics controls"
-                width="1017"
-                height="698"
-                loading="lazy"
-              />
-            </figure>
-          </article>
-
-          <article class="layer layer-rs reveal">
-            <div class="layer-meta">
-              <span class="layer-name tag-rs" data-content="layers.rsName">RS</span>
-              <h3 data-content="layers.rsHeadline">Resonance.</h3>
-              <p data-content="layers.rsBody">
-                Up to four regions. Each splits into about 80 narrow bands and pulls resonances as they show up.
-              </p>
-            </div>
-            <figure class="product-shot product-rs">
-              <img
-                src="/images/chunk-rs.png"
-                data-content-alt="layers.rsAlt"
-                alt="CHUNK RS window — resonance suppressor with spectral gain reduction"
-                width="1022"
-                height="697"
-                loading="lazy"
-              />
-            </figure>
-          </article>
-        </div>
-      </section>
-
-      <section class="section extras">
-        <div class="section-inner">
-          <p class="eyebrow" data-content="extras.eyebrow" hidden></p>
-          <h2 data-content="extras.headline">Also included.</h2>
-          <ul class="extras-list">
-            <li data-content="extras.item1">In/out saturation (even/odd)</li>
-            <li data-content="extras.item2">Width and phase</li>
-            <li data-content="extras.item3">Ceiling / clipper</li>
-            <li data-content="extras.item4">Spectrum on every page</li>
-            <li data-content="extras.item5">Windows VST3. Mac later.</li>
-          </ul>
-
-          <div class="extras-shots">
-            <figure class="product-shot product-in">
-              <img
-                src="/images/chunk-in.png"
-                data-content-alt="extras.inAlt"
-                alt="CHUNK input page — level, harmonics, gain, and phase"
-                width="1277"
-                height="878"
-                loading="lazy"
-              />
-            </figure>
-            <figure class="product-shot product-out">
-              <img
-                src="/images/chunk-out.png"
-                data-content-alt="extras.outAlt"
-                alt="CHUNK output page — level, brickwall limiter, width, and harmonics"
-                width="1275"
-                height="872"
-                loading="lazy"
-              />
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <section class="section pricing" id="download">
-        <div class="section-inner pricing-inner">
-          <p class="eyebrow" data-content="pricing.eyebrow">Get CHUNK</p>
-          <h2 data-content="pricing.headline">CHUNK is free.</h2>
-          <p class="section-lede" data-content="pricing.note">Windows VST3. No license key.</p>
-          <div class="cta-row">
-            <a class="btn btn-primary js-download-chunk" href="#download" data-content="hero.ctaDownload">Download CHUNK</a>
-          </div>
-        </div>
+      <section>
+        <h2 data-content="extras.headline">Also included.</h2>
+        <ul class="extras">
+          <li data-content="extras.item1">In/out saturation (even/odd)</li>
+          <li data-content="extras.item2">Width and phase</li>
+          <li data-content="extras.item3">Ceiling / clipper</li>
+          <li data-content="extras.item4">Spectrum on every page</li>
+          <li data-content="extras.item5">Windows VST3. Mac later.</li>
+        </ul>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="footer-brand">
-        <img class="footer-logo" src="/images/assembly-dsp-logo.png" alt="Assembly DSP" width="625" height="369" />
-        <span class="footer-tag" data-content="footer.tag">Home of the CHUNK. More on the way.</span>
-      </div>
       <p class="footer-fine">
         © <span id="year"></span>
         <span data-content="footer.copyright">Assembly DSP. CHUNK is a trademark of Assembly DSP.</span>
-        <a class="footer-support" href="/support.html">Support</a>
         <span id="chunk-build" class="footer-build" hidden></span>
         <span data-vst-line>VST is a trademark of Steinberg Media Technologies GmbH.</span>
       </p>
