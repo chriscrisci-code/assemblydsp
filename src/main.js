@@ -39,7 +39,7 @@ document.querySelectorAll(".js-tip").forEach((link) => {
       tipStatus.textContent = "";
     }
     try {
-      const response = await fetch("/api/tip", {
+      const response = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ choice: link.dataset.tip }),

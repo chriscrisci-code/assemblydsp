@@ -4,7 +4,8 @@ import {
   isCheckoutConfigured,
   siteUrl,
 } from "../lib/stripe.js";
-import { sendJson } from "../lib/http.js";
+import { readJsonBody, sendJson } from "../lib/http.js";
+import { handleTip } from "../lib/tip.js";
 
 export default async function handler(req, res) {
   if (req.method === "OPTIONS") {
@@ -17,6 +18,12 @@ export default async function handler(req, res) {
 
   if (req.method !== "POST") {
     sendJson(res, 405, { error: "Method not allowed." });
+    return;
+  }
+
+  const body = await readJsonBody(req);
+  if (body && typeof body.choice === "string" && body.choice) {
+    await handleTip(req, res, body);
     return;
   }
 

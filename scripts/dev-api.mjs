@@ -6,7 +6,6 @@
  */
 import { createServer } from "node:http";
 import checkout from "../api/checkout.js";
-import tip from "../api/tip.js";
 import webhook from "../api/webhook.js";
 import activate from "../api/license/activate.js";
 import bySession from "../api/license/by-session.js";
@@ -20,7 +19,6 @@ const port = Number(process.env.API_PORT || 8787);
 
 const routes = {
   "/api/checkout": checkout,
-  "/api/tip": tip,
   "/api/webhook": webhook,
   "/api/license/activate": activate,
   "/api/license/by-session": bySession,
