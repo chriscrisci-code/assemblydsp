@@ -3,6 +3,31 @@ import { applySiteContent, loadSiteContent } from "./content.js";
 
 loadSiteContent().then((content) => applySiteContent(content));
 
+const downloadToggle = document.querySelector(".js-download-toggle");
+const downloadChoices = document.getElementById("download-choices");
+
+function setDownloadOpen(open) {
+  if (!downloadToggle || !downloadChoices) return;
+  downloadChoices.hidden = !open;
+  downloadToggle.setAttribute("aria-expanded", open ? "true" : "false");
+}
+
+downloadToggle?.addEventListener("click", () => {
+  setDownloadOpen(downloadChoices.hidden);
+});
+
+document.addEventListener("click", (event) => {
+  if (!downloadChoices || downloadChoices.hidden) return;
+  if (event.target.closest(".download-menu")) return;
+  setDownloadOpen(false);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") setDownloadOpen(false);
+});
+
+downloadChoices?.addEventListener("click", () => setDownloadOpen(false));
+
 const header = document.querySelector(".site-header");
 const onScroll = () => {
   if (!header) return;

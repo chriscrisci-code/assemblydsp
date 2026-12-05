@@ -3,8 +3,8 @@
     "background": "#282625"
   },
   "meta": {
-    "title": "CHUNK VST3 — Multiband Channel Strip | Assembly DSP",
-    "description": "Windows VST3 channel strip. EQ, compressor, and resonance suppressor. CHUNK is free."
+    "title": "Assembly-Smash Channel and CHUNK | Assembly DSP",
+    "description": "Assembly-Smash Channel for the 1010 Music Bento. CHUNK is a free Windows VST3 channel strip."
   },
   "header": {
     "logo": "Assembly DSP",
@@ -13,6 +13,14 @@
     "navDownload": "Download",
     "navSupport": "Support",
     "download": "Download"
+  },
+  "smash": {
+    "name": "Assembly-Smash Channel",
+    "version": "Version 0.10.2 for the 1010 Music Bento.",
+    "body": "Smash at 100% is the extreme leveler. The smashed signal comes back at half level.",
+    "install": "Move the strip folder into the Plugins folder on the card. The effect list shows Assembly-Smash Channel.",
+    "download": "Download Smash Channel",
+    "downloadChunk": "Download CHUNK"
   },
   "hero": {
     "brand": "Assembly DSP",

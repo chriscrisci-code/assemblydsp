@@ -1391,8 +1391,54 @@ img {
   font-size: 1rem;
 }
 
-.home .nav a:hover {
+.home .nav a:hover,
+.home main a {
   text-decoration: underline;
+}
+
+.home .download-menu {
+  position: relative;
+}
+
+.home .download-toggle {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #f3eee4;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.home .download-choices {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.4rem);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  min-width: 16rem;
+  background: var(--bg);
+  border: 1px solid rgba(243, 238, 228, 0.35);
+}
+
+.home .download-choices a {
+  padding: 0.55rem 0.75rem;
+  color: #f3eee4;
+  text-decoration: none;
+}
+
+.home .download-choices a:hover {
+  text-decoration: underline;
+}
+
+.home .product-divider {
+  border: 0;
+  border-top: 1px solid rgba(243, 238, 228, 0.35);
+  margin: 2.5rem 0;
 }
 
 .home main {

@@ -3,29 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CHUNK VST3 — Multiband Channel Strip | Assembly DSP</title>
+    <title>Assembly-Smash Channel and CHUNK | Assembly DSP</title>
     <meta
       name="description"
-      content="Windows VST3 channel strip. EQ, compressor, and resonance suppressor. CHUNK is free."
+      content="Assembly-Smash Channel for the 1010 Music Bento. CHUNK is a free Windows VST3 channel strip."
     />
     <link rel="canonical" href="https://www.assemblydsp.com/" />
     <link rel="icon" href="/images/assembly-dsp-mark.png" type="image/png" />
     <meta name="theme-color" content="#282625" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Assembly DSP" />
-    <meta property="og:title" content="CHUNK VST3 — Multiband Channel Strip | Assembly DSP" />
+    <meta property="og:title" content="Assembly-Smash Channel and CHUNK | Assembly DSP" />
     <meta
       property="og:description"
-      content="Windows VST3 channel strip. EQ, compressor, and resonance suppressor. CHUNK is free."
+      content="Assembly-Smash Channel for the 1010 Music Bento. CHUNK is a free Windows VST3 channel strip."
     />
     <meta property="og:url" content="https://www.assemblydsp.com/" />
     <meta property="og:image" content="https://www.assemblydsp.com/images/chunk-eq.png" />
     <meta property="og:image:alt" content="CHUNK EQ window — multiband equalizer with spectrum graph" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="CHUNK VST3 — Multiband Channel Strip | Assembly DSP" />
+    <meta name="twitter:title" content="Assembly-Smash Channel and CHUNK | Assembly DSP" />
     <meta
       name="twitter:description"
-      content="Windows VST3 channel strip. EQ, compressor, and resonance suppressor. CHUNK is free."
+      content="Assembly-Smash Channel for the 1010 Music Bento. CHUNK is a free Windows VST3 channel strip."
     />
     <meta name="twitter:image" content="https://www.assemblydsp.com/images/chunk-eq.png" />
     <script type="application/ld+json">
@@ -46,7 +46,7 @@
             "applicationCategory": "MultimediaApplication",
             "operatingSystem": "Windows",
             "url": "https://www.assemblydsp.com/",
-            "description": "Windows VST3 channel strip. EQ, compressor, and resonance suppressor. CHUNK is free.",
+            "description": "Assembly-Smash Channel for the 1010 Music Bento. CHUNK is a free Windows VST3 channel strip.",
             "brand": { "@type": "Brand", "name": "Assembly DSP" }
           }
         ]
@@ -62,11 +62,39 @@
       <nav class="nav" aria-label="Primary">
         <a href="#chunk" data-content="header.navChunk">CHUNK</a>
         <a href="/support.html" data-content="header.navSupport">Support</a>
-        <a class="js-download-chunk" id="download" href="#download" data-content="header.download">Download</a>
+        <div class="download-menu">
+          <button
+            type="button"
+            class="download-toggle js-download-toggle"
+            id="download"
+            aria-expanded="false"
+            aria-controls="download-choices"
+            data-content="header.download"
+          >
+            Download
+          </button>
+          <div class="download-choices" id="download-choices" hidden>
+            <a href="/downloads/smash-channel.zip" download="smash-channel.zip" data-content="smash.download">Download Smash Channel</a>
+            <a class="js-download-chunk" href="#download" data-content="smash.downloadChunk">Download CHUNK</a>
+          </div>
+        </div>
       </nav>
     </header>
 
     <main id="top">
+      <section class="intro" id="smash">
+        <h1 data-content="smash.name">Assembly-Smash Channel</h1>
+        <p data-content="smash.version">Version 0.10.2 for the 1010 Music Bento.</p>
+        <p data-content="smash.body">
+          Smash at 100% is the extreme leveler. The smashed signal comes back at half level.
+        </p>
+        <p data-content="smash.install">
+          Move the strip folder into the Plugins folder on the card. The effect list shows Assembly-Smash Channel.
+        </p>
+      </section>
+
+      <hr class="product-divider" />
+
       <section class="intro" id="chunk">
         <h1 data-content="hero.productName">CHUNK</h1>
         <p data-content="hero.lede">
