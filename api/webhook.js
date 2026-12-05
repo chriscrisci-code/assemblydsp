@@ -57,6 +57,7 @@ export default async function handler(req, res) {
           session.customer_email ||
           null;
 
+        const product = session.metadata?.product || "chunk";
         await recordPurchase({
           eventId: event.id,
           sessionId: session.id,
@@ -71,11 +72,13 @@ export default async function handler(req, res) {
           customerEmail,
           amountTotal: session.amount_total,
           currency: session.currency,
-          product: session.metadata?.product || "chunk",
-          plugin: session.metadata?.plugin || "chunk",
+          product,
+          plugin: session.metadata?.plugin || (product === "tip" ? "" : "chunk"),
         });
 
-        if (isLicenseConfigured()) {
+        if (product === "tip") {
+          console.log("[tip] paid", session.id, session.amount_total);
+        } else if (isLicenseConfigured()) {
           const { licenseKey, created, license } =
             await ensureStripeLicense(session);
           console.log(

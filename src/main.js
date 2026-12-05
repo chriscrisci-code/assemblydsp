@@ -28,6 +28,37 @@ document.addEventListener("keydown", (event) => {
 
 downloadChoices?.addEventListener("click", () => setDownloadOpen(false));
 
+const tipStatus = document.getElementById("tip-status");
+document.querySelectorAll(".js-tip").forEach((link) => {
+  link.addEventListener("click", async (event) => {
+    event.preventDefault();
+    if (link.getAttribute("aria-busy") === "true") return;
+    link.setAttribute("aria-busy", "true");
+    if (tipStatus) {
+      tipStatus.hidden = true;
+      tipStatus.textContent = "";
+    }
+    try {
+      const response = await fetch("/api/tip", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ choice: link.dataset.tip }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.url) {
+        throw new Error(data.error || "Checkout could not be started.");
+      }
+      window.location.assign(data.url);
+    } catch (err) {
+      if (tipStatus) {
+        tipStatus.hidden = false;
+        tipStatus.textContent = err instanceof Error ? err.message : "Checkout could not be started.";
+      }
+      link.setAttribute("aria-busy", "false");
+    }
+  });
+});
+
 const header = document.querySelector(".site-header");
 const onScroll = () => {
   if (!header) return;

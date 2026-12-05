@@ -1413,6 +1413,10 @@ img {
   cursor: pointer;
 }
 
+.home .download-choices[hidden] {
+  display: none;
+}
+
 .home .download-choices {
   position: absolute;
   right: 0;
@@ -1433,6 +1437,26 @@ img {
 
 .home .download-choices a:hover {
   text-decoration: underline;
+}
+
+.home [data-content="smash.body"],
+.home [data-content="smash.install"] {
+  white-space: pre-line;
+}
+
+.home .tip-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.home .tip-links a[aria-busy="true"] {
+  opacity: 0.6;
+}
+
+.home .tip-status {
+  margin: 0.75rem 0 0;
 }
 
 .home .product-divider {

@@ -24,6 +24,7 @@ export default defineConfig(({ mode }) => {
           success: resolve(rootDir, "success.html"),
           trialSuccess: resolve(rootDir, "trial-success.html"),
           support: resolve(rootDir, "support.html"),
+          thanks: resolve(rootDir, "thanks.html"),
           admin: resolve(rootDir, "admin.html"),
         },
       },

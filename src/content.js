@@ -25,7 +25,8 @@ export function applySiteContent(content) {
     const value = getPath(data, el.dataset.content);
     if (value == null) return;
     const text = String(value);
-    el.textContent = text;
+    if (el.hasAttribute("data-linkify")) fillWithLinks(el, text);
+    else el.textContent = text;
     el.hidden = text.trim() === "";
   });
 
@@ -63,6 +64,25 @@ function shadeHex(hex, amount) {
       .toString(16)
       .padStart(2, "0");
   return `#${channel(16)}${channel(8)}${channel(0)}`;
+}
+
+function fillWithLinks(el, text) {
+  const pattern = /https?:\/\/[^\s]+/g;
+  el.replaceChildren();
+  let last = 0;
+  for (const match of text.matchAll(pattern)) {
+    const url = match[0];
+    const index = match.index ?? 0;
+    if (index > last) el.append(document.createTextNode(text.slice(last, index)));
+    const link = document.createElement("a");
+    link.href = url;
+    link.textContent = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    el.append(link);
+    last = index + url.length;
+  }
+  if (last < text.length) el.append(document.createTextNode(text.slice(last)));
 }
 
 function renderProductName(name) {

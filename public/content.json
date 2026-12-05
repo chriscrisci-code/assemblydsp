@@ -20,7 +20,12 @@
     "body": "The Smash Channel is a channel strip for the 1010 Music Bento!  It is in Alpha and NOT a commercial product.  USE AT YOUR OWN RISK! \n\nI have done several tests, with instances on 4 tracks running at the same time, with no problems.  My goal was to make a channel strip light weight enough to fall within the 5% of CPU per instance that 1010 Music has given as a parameter.\n\nInitially the signal path was Input Level - Drive - HPF - LPF - Compressor - Comp SC - Comp Wet / Dry - 4 band EQ - Level Out.  But with everything else, the Compressor was putting the plugin over the 5% threshold pretty quick.  So I cheated and went with an Automatic Leveler - which is what cassette recorders used in the 70's and 80's.  It adds a type of compression that is pretty over the top, but suits my needs for the channel strip!  I also decided I liked the over the top-ness, since I wasn't going to be able to make the channel strip with a silky smooth compressor, I might as well lean into the ugly.\n\nThat's it.",
     "install": "You will need the new Bento 1.7.1 firmware to use this!\nhttps://discord.com/channels/1438608374693626037/1448859925756252313\n\nUnzip the file.  Move the strip folder into the Plugins folder on the Bento. The effect list shows Assembly-Smash Channel.",
     "download": "Download Smash Channel",
-    "downloadChunk": "Download CHUNK"
+    "downloadChunk": "Download CHUNK",
+    "tipHeading": "Buy me a coffee.",
+    "tipCoffee": "$5 for a coffee",
+    "tipWebsite": "$10 to help with website costs",
+    "tipDevelopment": "$25 to help fund more development",
+    "tipCustom": "Choose your own amount"
   },
   "hero": {
     "brand": "Assembly DSP",
